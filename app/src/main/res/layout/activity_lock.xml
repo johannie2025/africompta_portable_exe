@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/lock_bg" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_horizontal" android:orientation="vertical" android:padding="28dp">
+
+        <ImageView android:layout_width="96dp" android:layout_height="96dp"
+            android:layout_marginTop="32dp" android:src="@drawable/logo_icon"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:text="AfriCompta+"
+            android:textColor="@color/white" android:textSize="28sp" android:textStyle="bold"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:gravity="center"
+            android:text="Activation requise" android:textColor="#CBD5E1"
+            android:textSize="16sp" android:textStyle="bold"/>
+
+        <TextView android:id="@+id/tvLockReason"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:gravity="center"
+            android:text="Votre période d'essai de 14 jours est terminée."
+            android:textColor="#94A3B8" android:textSize="14sp"/>
+
+        <!-- Saisie clé -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="28dp" android:orientation="vertical"
+            android:padding="18dp" android:background="@drawable/bg_card">
+            <TextView style="@style/FormLabel" android:text="Clé de licence"/>
+            <EditText android:id="@+id/etLockKey"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="ACP-XXXX-XXXX-XXXX" android:inputType="textCapCharacters|textNoSuggestions"
+                android:maxLength="20"/>
+            <TextView android:id="@+id/tvLockStatus"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:textColor="@color/error"
+                android:textSize="12sp" android:visibility="gone"/>
+            <Button android:id="@+id/btnLockActivate" style="@style/ActivationButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:text="Activer"/>
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="22dp" android:text="Pas encore de clé ?"
+            android:textColor="#94A3B8" android:textSize="13sp"/>
+
+        <Button android:id="@+id/btnActivate" style="@style/OutlineButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="Demander ma clé sur WhatsApp"
+            android:textColor="@color/white" app:strokeColor="#475569"
+            xmlns:app="http://schemas.android.com/apk/res-auto"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:layout_marginBottom="8dp"
+            android:text="Wise Design · +240 222 886 007"
+            android:textColor="#64748B" android:textSize="11sp"/>
+    </LinearLayout>
+</ScrollView>

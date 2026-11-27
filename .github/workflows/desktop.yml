@@ -1,0 +1,64 @@
+name: Build AfriCompta+ Desktop
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'desktop/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'app/src/main/assets/i18n.json'
+      - '.github/workflows/desktop.yml'
+  pull_request:
+    branches: [main, master]
+    paths:
+      - 'desktop/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'app/src/main/assets/i18n.json'
+      - '.github/workflows/desktop.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Windows standalone packages
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Check JavaScript syntax
+        run: npm run check
+
+      - name: Rebuild native SQLite for Electron
+        run: npx electron-rebuild -f -w better-sqlite3
+
+      - name: Build NSIS installer and portable executable
+        run: npm run dist:win
+
+      - name: Upload Windows packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: AfriComptaPlus-Windows-${{ github.run_number }}
+          path: dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Build summary
+        shell: pwsh
+        run: |
+          "## AfriCompta+ Desktop - Windows" >> $env:GITHUB_STEP_SUMMARY
+          "" >> $env:GITHUB_STEP_SUMMARY
+          "NSIS installer and portable executable are available in the workflow artifacts." >> $env:GITHUB_STEP_SUMMARY
+          Get-ChildItem dist -Filter *.exe | ForEach-Object { "- $($_.Name) ($([math]::Round($_.Length / 1MB, 1)) MB)" >> $env:GITHUB_STEP_SUMMARY }

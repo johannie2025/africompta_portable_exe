@@ -1,0 +1,44 @@
+{
+  "name": "africomptaplus-desktop",
+  "version": "3.6.1",
+  "description": "Gestion commerciale et comptabilité hors ligne pour AfriCompta+",
+  "main": "desktop/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check desktop/main.js && node --check desktop/preload.js && node --check desktop/renderer.js && node desktop/check-json.js",
+    "dist:win": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.1",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0"
+  },
+  "build": {
+    "appId": "com.wisedesign.africomptaplus.desktop",
+    "productName": "AfriCompta+",
+    "directories": { "output": "dist" },
+    "files": ["desktop/**/*", "app/src/main/assets/i18n.json", "package.json"],
+    "asar": true,
+    "npmRebuild": true,
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "artifactName": "AfriComptaPlus-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "AfriComptaPlus-${version}-Setup-${arch}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AfriCompta+"
+    },
+    "portable": { "artifactName": "AfriComptaPlus-${version}-Portable-${arch}.${ext}" }
+  }
+}
